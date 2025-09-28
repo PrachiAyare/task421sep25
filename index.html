@@ -1,0 +1,67 @@
+<html>
+	<head>
+		<title>Live Currency Converter</title>
+		<style>
+			* { font-size: 22px; text-align: center; }
+                        body { background-color: azure; }
+        		h2 { border: solid; width: 60%; margin: auto; padding: 20px; border-radius: 20px; }
+        		.box { border: 2px solid black; width: 60%; margin: auto; padding: 20px; border-radius: 20px; }
+
+		</style>
+		<script>
+			function convert(event) {
+                        	event.preventDefault();
+
+            			let amt = document.getElementById("amt");
+            			let msg = document.getElementById("msg");
+
+            			if (amt.value === "") {
+                			alert("Please enter amount");
+                			msg.innerHTML = "";
+                			amt.focus();
+                			return;
+            		}
+			let currency = document.querySelector("input[name='cur']:checked");
+            		if (!currency) {
+				alert("Please select a currency");
+                		return;
+            		}
+			let selectedCurrency = currency.value;
+            		let url = "https://api.exchangerate-api.com/v4/latest/" + selectedCurrency;
+			fetch(url)
+                		.then(res => res.json())
+                		.then(data => {
+                    			let rate = data["rates"]["INR"];
+                    			let a = parseFloat(amt.value);
+                    			let r = a * rate;
+                    			let ans = "Rs " + r.toFixed(2);
+                    			msg.innerHTML = ans;
+                		})
+                		.catch(err => {
+                    			msg.innerHTML = "Issue " + err;
+               			});
+        		}
+
+
+		</script>
+	</head>
+
+	<body>
+    		<div class="box">
+        	<h1>Live Currency Converter</h1>
+        	<form onsubmit="convert(event)">
+            		<input type="number" step="any" id="amt" placeholder="Enter amount" /><br><br>
+
+            		<input type="radio" name="cur" value="SGD"> SGD  
+            		<input type="radio" name="cur" value="MYR"> MR  
+            		<input type="radio" name="cur" value="THB"> THB  
+
+            		<br><br>
+            		<input type="submit" value="Convert to Rs" />
+        	</form>
+        	<br>
+        	<h2 id="msg"></h2>
+    	</div>
+	</body>
+</html>
+    
